@@ -1,0 +1,257 @@
+/* =====================================
+   GLOBAL (USED BY ALL PAGES)
+===================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+
+/* =====================================
+   AUTH BODY (LOGIN / REGISTER PAGE ONLY)
+   body comes first, then auth-body
+===================================== */
+.auth-body {
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =====================================
+   ANIMATIONS (DEFINE BEFORE USE)
+===================================== */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   LOGIN / REGISTER CARD
+===================================== */
+.login-container {
+    background: #ffffff;
+    padding: 35px;
+    width: 360px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    text-align: center;
+
+    animation: fadeSlide 0.6s ease-out;
+}
+
+.login-container h2 {
+    color: #2e7d32;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-container button:hover {
+    background-color: #1b5e20;
+}
+
+.link-text {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* =====================================
+   ERROR MESSAGE (FLASH MESSAGE)
+===================================== */
+.error-msg {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =====================================
+   PASSWORD TOGGLE
+===================================== */
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #2e7d32;
+}
+
+/* =====================================
+   MAIN CONTAINER (DASHBOARD)
+===================================== */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+h1, h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   LINKS
+===================================== */
+a {
+    text-decoration: none;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+    background-color: #f1f8e9;
+}
+
+/* =====================================
+   FORM CARD (ADD / EDIT EXPENSE)
+===================================== */
+.form-card {
+    max-width: 420px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* =====================================
+   FORM ELEMENTS
+===================================== */
+label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+    color: #333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+button, .btn {
+    margin-top: 18px;
+    background-color: #2e7d32;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover, .btn:hover {
+    background-color: #1b5e20;
+}
+
+/* =====================================
+   ACTION LINKS
+===================================== */
+.action-links a {
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.action-links a.edit {
+    color: #1976d2;
+}
+
+.action-links a.delete {
+    color: #d32f2f;
+}
+.action-links a.edit:hover {
+    text-decoration: underline;
+}

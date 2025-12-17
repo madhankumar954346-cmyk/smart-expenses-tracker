@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Expense</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="page-bg">
+
+  <div class="form-card">
+    <h2>Add New Expense</h2>
+    <p class="subtitle">Track your spending smartly 💰</p>
+
+    <form method="POST">
+
+      <label>Category</label>
+      <input type="text" name="category" placeholder="e.g. Food, Rent" required>
+
+      <label>Amount</label>
+      <input type="number" name="amount" step="0.01" placeholder="₹ Amount" required>
+
+      <label>Date</label>
+      <input type="date" name="date" required>
+
+      <label>Description</label>
+      <textarea name="description" placeholder="Optional note"></textarea>
+
+      <button type="submit">➕ Add Expense</button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Dashboard</a>
+  </div>
+
+</body>
+</html>

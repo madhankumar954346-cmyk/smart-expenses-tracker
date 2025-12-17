@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Expense Summary by Category</h1>
+  <canvas id="expenseChart" width="400" height="400"></canvas>
+  <a href="/">Back</a>
+
+  <script>
+    const categories = {{ categories | tojson }};
+    const amounts = {{ amounts | tojson }};
+    
+    new Chart(document.getElementById('expenseChart'), {
+      type: 'pie',
+      data: {
+        labels: categories,
+        datasets: [{
+          label: 'Expense Breakdown',
+          data: amounts,
+          borderWidth: 1
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

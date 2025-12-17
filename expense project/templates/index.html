@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Expense Tracker</title>
+
+  <!-- Correct Flask static CSS link -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Smart Expense Tracker</h1>
+
+    <!-- TOP BUTTONS -->
+    <div style="margin-bottom: 15px;">
+      <a href="/add">+ Add Expense</a>
+      <a href="/chart" style="margin-left: 15px;">📊 View Chart</a>
+      <a href="/export" style="margin-left: 15px;">⬇️ Export to CSV</a>
+    </div>
+
+    <!-- Total Amount -->
+    <h3>Total: ₹{{ total }}</h3>
+
+    <!-- FILTER FORM -->
+    <form action="/filter" method="POST" style="margin-bottom: 20px;">
+      <label>Month:</label>
+      <select name="month">
+        <option value="">All</option>
+        <option value="01">January</option>
+        <option value="02">February</option>
+        <option value="03">March</option>
+        <option value="04">April</option>
+        <option value="05">May</option>
+        <option value="06">June</option>
+        <option value="07">July</option>
+        <option value="08">August</option>
+        <option value="09">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+      </select>
+
+      <label>Category:</label>
+      <input type="text" name="category" placeholder="e.g. Food">
+
+      <button type="submit">Filter</button>
+      <a href="/" style="margin-left: 10px;">Reset</a>
+    </form>
+
+    <!-- EXPENSE TABLE -->
+    <table border="1">
+      <tr>
+        <th>S.No</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+
+      {% for row in expenses %}
+      <tr>
+        <!-- SERIAL NUMBER -->
+        <td>{{ loop.index }}</td>
+
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+
+        <td>
+          <a href="/edit/{{ row[0] }}">✏ Edit</a>
+          &nbsp;|&nbsp;
+          <a href="/delete/{{ row[0] }}" onclick="return confirm('Are you sure?')">
+            🗑 Delete
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+</body>
+</html>

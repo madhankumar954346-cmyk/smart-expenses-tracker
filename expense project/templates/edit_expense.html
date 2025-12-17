@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>✏️ Edit Expense</h2>
+
+    <div class="form-card">
+        <form method="POST">
+
+            <label>Category</label>
+            <input type="text" name="category" value="{{ expense[1] }}" required>
+
+            <label>Amount</label>
+            <input type="number" step="0.01" name="amount" value="{{ expense[2] }}" required>
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{ expense[3] }}" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="3">{{ expense[4] }}</textarea>
+
+            <button type="submit">Update Expense</button>
+        </form>
+
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>
+      {% for expense in expenses %}
+      <tr>
+        <td>{{ expense[0] }}</td>
+        <td>{{ expense[1] }}</td>
+        <td>₹{{ expense[2] }}</td>
+        <td>{{ expense[3] }}</td>
+        <td>{{ expense[4] }}</td>
+        <td>
+          <a href="/edit/{{ expense[0] }}">Edit</a> |
+          <a href="/delete/{{ expense[0] }}" onclick="return confirm('Are you sure you want to delete this expense?');">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+  </div>
